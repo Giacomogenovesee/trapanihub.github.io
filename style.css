@@ -1,0 +1,508 @@
+/* ================================================================
+   TrapaniHub - Design System v2.0 (Colorato & Vivace)
+   Tema: Mediterraneo al Tramonto — caldi, saturi, vibranti
+================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root {
+    /* Colori principali — palette Mediterraneo */
+    --gold:        #FFB800;
+    --coral:       #FF5733;
+    --ocean:       #00C9FF;
+    --teal:        #00E5CC;
+    --violet:      #8B5CF6;
+    --rose:        #FF4E8E;
+    --lime:        #A3E635;
+
+    /* Gradients */
+    --grad-hero:    linear-gradient(135deg, #FF5733 0%, #FFB800 50%, #FF4E8E 100%);
+    --grad-ocean:   linear-gradient(135deg, #00C9FF 0%, #00E5CC 100%);
+    --grad-sunset:  linear-gradient(135deg, #FF5733, #FF4E8E);
+    --grad-gold:    linear-gradient(135deg, #FFB800, #FF5733);
+    --grad-violet:  linear-gradient(135deg, #8B5CF6, #00C9FF);
+    --grad-primary: linear-gradient(135deg, #00C9FF, #8B5CF6);
+
+    /* Sfondi */
+    --bg-deep:     #07060F;
+    --bg-card:     rgba(12, 10, 30, 0.75);
+    --bg-card2:    rgba(20, 15, 40, 0.8);
+
+    /* Testi */
+    --text-bright: #F8F4FF;
+    --text-muted:  #9C91B0;
+    --text-dim:    #5C5278;
+
+    /* Bordi */
+    --border-glow: rgba(0, 201, 255, 0.3);
+    --border-gold: rgba(255, 184, 0, 0.4);
+    --border-coral: rgba(255, 87, 51, 0.4);
+
+    /* Font */
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-bright);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ── Video Background ── */
+#video-bg {
+    position: fixed; right: 0; bottom: 0;
+    min-width: 100%; min-height: 100%;
+    z-index: -2; object-fit: cover; opacity: 0.12;
+}
+
+.overlay-tint {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 60% 20%, rgba(139,92,246,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(255,87,51,0.10) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 80%, rgba(0,201,255,0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #07060F 0%, rgba(7,6,15,0.92) 100%);
+    z-index: -1;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 5%;
+    background: rgba(7, 6, 15, 0.85);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: sticky; top: 0; z-index: 1000;
+}
+
+.logo a {
+    font-family: var(--font-display);
+    font-size: 26px; font-weight: 800;
+    background: var(--grad-hero);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none; letter-spacing: -0.5px;
+}
+
+.nav-links { display: flex; list-style: none; gap: 28px; align-items: center; }
+.nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-weight: 600; font-size: 15px; transition: color 0.25s;
+    font-family: var(--font-body);
+}
+.nav-links a:hover { color: var(--ocean); }
+
+/* Dropdown */
+.dropdown { position: relative; display: inline-block; }
+.dropbtn {
+    background: transparent; border: none;
+    color: var(--text-muted); font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: var(--font-body); transition: color 0.25s;
+}
+.dropbtn:hover { color: var(--ocean); }
+.dropdown-content {
+    display: none; position: absolute;
+    background: rgba(12,10,30,0.98);
+    min-width: 210px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.6);
+    border-radius: 14px;
+    border: 1px solid var(--border-glow);
+    margin-top: 14px; overflow: hidden;
+    backdrop-filter: blur(20px);
+}
+.dropdown-content a {
+    color: var(--text-muted); padding: 14px 20px;
+    display: block; font-size: 14px; transition: all 0.2s;
+}
+.dropdown-content a:hover {
+    background: var(--grad-ocean); color: var(--bg-deep);
+}
+.dropdown:hover .dropdown-content { display: block; }
+
+/* User badge */
+.user-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(139,92,246,0.12);
+    border: 1px solid rgba(139,92,246,0.3);
+    padding: 7px 14px; border-radius: 20px; font-size: 14px;
+}
+.user-icon {
+    width: 22px; height: 22px;
+    background: var(--grad-primary); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* ── LAYOUT ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+
+/* ── GLASS CARD ── */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px; padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    transition: all 0.35s ease; position: relative; overflow: hidden;
+}
+.glass-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+}
+.glass-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-glow);
+    box-shadow: 0 20px 50px rgba(0,201,255,0.12);
+}
+
+.card-img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; }
+.audio-player { width: 100%; margin-top: 10px; border-radius: 8px; }
+
+/* ── FORMS ── */
+.input-group { margin-bottom: 20px; text-align: left; }
+.input-group label {
+    display: block; margin-bottom: 8px;
+    font-size: 11px; color: var(--text-dim);
+    font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+}
+.form-control {
+    width: 100%; padding: 14px 16px;
+    background: rgba(7, 6, 15, 0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; color: var(--text-bright);
+    font-size: 15px; transition: all 0.3s;
+    font-family: var(--font-body);
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--ocean);
+    box-shadow: 0 0 0 3px rgba(0,201,255,0.12);
+    background: rgba(0,201,255,0.04);
+}
+.form-control::placeholder { color: var(--text-dim); }
+
+/* ── BUTTONS ── */
+.btn-submit {
+    background: var(--grad-primary);
+    color: white; border: none; padding: 15px 20px;
+    border-radius: 12px; font-size: 15px; font-weight: 700;
+    cursor: pointer; width: 100%;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,201,255,0.25);
+    font-family: var(--font-display);
+    letter-spacing: 0.3px;
+    position: relative; overflow: hidden;
+}
+.btn-submit::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0; transition: opacity 0.3s;
+}
+.btn-submit:hover { transform: scale(1.02); box-shadow: 0 8px 30px rgba(0,201,255,0.4); }
+.btn-submit:hover::after { opacity: 1; }
+.btn-disabled { background: rgba(255,255,255,0.08) !important; cursor: not-allowed !important; color: var(--text-dim) !important; box-shadow: none !important; }
+.btn-disabled:hover { transform: none !important; }
+
+.btn-danger {
+    background: var(--grad-sunset);
+    box-shadow: 0 4px 20px rgba(255,87,51,0.3);
+}
+.btn-danger:hover { box-shadow: 0 8px 30px rgba(255,87,51,0.5); }
+
+.btn-gold {
+    background: var(--grad-gold);
+    box-shadow: 0 4px 20px rgba(255,184,0,0.3);
+}
+.btn-gold:hover { box-shadow: 0 8px 30px rgba(255,184,0,0.5); }
+
+/* ── HERO SECTION ── */
+.hero { padding: 70px 20px; text-align: center; }
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: 52px; font-weight: 800;
+    margin-bottom: 16px; line-height: 1.1;
+    background: var(--grad-hero);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero p { color: var(--text-muted); font-size: 18px; max-width: 700px; margin: 0 auto; line-height: 1.7; }
+
+/* ── SECTION TITLES ── */
+.section-title {
+    font-family: var(--font-display);
+    font-size: 30px; font-weight: 800;
+    margin-bottom: 28px;
+    padding-left: 18px;
+    border-left: 4px solid var(--ocean);
+    line-height: 1.2;
+}
+
+/* ── BADGE CATEGORIA ── */
+.cat-badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 4px 10px; border-radius: 100px;
+    margin-bottom: 8px;
+}
+.cat-cucina  { background: rgba(255,184,0,0.15); color: var(--gold); border: 1px solid rgba(255,184,0,0.3); }
+.cat-natura  { background: rgba(0,201,255,0.12); color: var(--ocean); border: 1px solid rgba(0,201,255,0.3); }
+.cat-cultura { background: rgba(163,230,53,0.12); color: var(--lime); border: 1px solid rgba(163,230,53,0.3); }
+
+/* ── TABELLA ── */
+.table-innovativa { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.table-innovativa th {
+    padding: 14px 16px;
+    color: var(--ocean); font-weight: 700;
+    text-align: left; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 1px;
+}
+.table-innovativa td {
+    padding: 16px; font-size: 14px;
+    background: rgba(255,255,255,0.025);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.table-innovativa tr td:first-child {
+    border-left: 1px solid rgba(255,255,255,0.04);
+    border-radius: 10px 0 0 10px;
+}
+.table-innovativa tr td:last-child {
+    border-right: 1px solid rgba(255,255,255,0.04);
+    border-radius: 0 10px 10px 0;
+}
+.table-innovativa tr:hover td { background: rgba(0,201,255,0.04); }
+
+/* ── PREZZO / TAG ── */
+.prezzo-verde { color: #34D399; font-weight: 700; }
+.prezzo-blu   { color: var(--ocean); font-weight: 700; }
+
+/* ── ALERTS ── */
+.alert { padding: 14px 16px; border-radius: 12px; margin-bottom: 20px; font-size: 14px; }
+.alert-danger  { background: rgba(255,87,51,0.12); border: 1px solid rgba(255,87,51,0.4); color: #FFBFB2; }
+.alert-success { background: rgba(163,230,53,0.10); border: 1px solid rgba(163,230,53,0.35); color: #D9F99D; }
+.alert-info    { background: rgba(0,201,255,0.10); border: 1px solid rgba(0,201,255,0.35); color: #BAF3FF; }
+
+/* ── AUTH PAGE ── */
+.auth-container { max-width: 430px; margin: 70px auto; text-align: center; }
+.toggle-link { color: var(--ocean); cursor: pointer; font-weight: 600; }
+.toggle-link:hover { color: var(--teal); text-decoration: underline; }
+
+/* ── PAYMENT CARD BADGE ── */
+.badge-circuito {
+    display: none; margin-top: 10px;
+    font-size: 13px; font-weight: 700;
+    padding: 10px 16px; border-radius: 10px;
+    align-items: center; gap: 10px;
+}
+.badge-circuito.visible { display: flex !important; }
+
+.badge-visa {
+    background: linear-gradient(135deg, rgba(26,66,196,0.2), rgba(0,201,255,0.1));
+    border: 1px solid rgba(26,66,196,0.5);
+    color: #93C5FD;
+}
+.badge-mastercard {
+    background: linear-gradient(135deg, rgba(235,80,0,0.2), rgba(255,153,0,0.1));
+    border: 1px solid rgba(235,80,0,0.5);
+    color: #FDBA74;
+}
+.badge-other {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text-muted);
+}
+
+/* SVG logo Visa / Mastercard nel badge */
+.badge-logo { height: 22px; width: auto; }
+
+/* ── PAYPAL SECTION ── */
+.paypal-box {
+    background: linear-gradient(135deg, rgba(0,55,145,0.18), rgba(0,100,210,0.10));
+    border: 1px solid rgba(0,112,240,0.35);
+    border-radius: 14px; padding: 20px; text-align: center;
+}
+.paypal-logo-text {
+    font-size: 28px; font-weight: 900; letter-spacing: -1px;
+    background: linear-gradient(90deg, #009cde, #003087, #009cde);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 8px;
+}
+.paypal-btn {
+    background: linear-gradient(135deg, #009cde, #003087);
+    color: white; border: none; padding: 14px 30px;
+    border-radius: 100px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,100,200,0.4);
+    font-family: var(--font-display);
+    width: 100%; margin-top: 12px;
+}
+.paypal-btn:hover { transform: scale(1.02); box-shadow: 0 8px 30px rgba(0,100,200,0.6); }
+
+/* ── FOOTER ── */
+footer {
+    text-align: center; padding: 30px 20px;
+    color: var(--text-dim); font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: 60px;
+    background: rgba(7,6,15,0.5);
+}
+footer a { color: var(--text-muted); text-decoration: none; }
+
+/* ── MEZZO CARD (prenotazioni) ── */
+.mezzo-tipo {
+    font-family: var(--font-display);
+    color: var(--ocean); font-size: 20px;
+    font-weight: 800; margin-bottom: 14px;
+}
+.mezzo-info { font-size: 14px; line-height: 2; color: #CBD5E1; margin-bottom: 20px; }
+
+/* ── CHECKOUT RIEPILOGO ── */
+.riepilogo-box {
+    background: rgba(255,184,0,0.06);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px; padding: 20px; margin-bottom: 24px;
+}
+.riepilogo-row {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 14px; color: var(--text-muted);
+}
+.riepilogo-row:last-child { border-bottom: none; }
+.riepilogo-row strong { color: var(--text-bright); }
+.riepilogo-total {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0 0 0; margin-top: 6px;
+    font-size: 18px; font-weight: 800; font-family: var(--font-display);
+    color: var(--gold);
+}
+
+/* ── CONFERMA PAGE ── */
+.success-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #34D399, #059669);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 36px;
+    box-shadow: 0 0 40px rgba(52,211,153,0.4);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* ── STAT BADGE (posti) ── */
+.posti-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px;
+}
+.posti-ok   { background: rgba(52,211,153,0.12); color: #34D399; border: 1px solid rgba(52,211,153,0.3); }
+.posti-warn { background: rgba(255,184,0,0.12); color: var(--gold); border: 1px solid rgba(255,184,0,0.3); }
+.posti-no   { background: rgba(255,87,51,0.10); color: var(--coral); border: 1px solid rgba(255,87,51,0.3); }
+
+/* ── OTP STEPS ── */
+.otp-step { text-align: center; }
+.otp-input {
+    text-align: center; font-size: 28px; letter-spacing: 12px;
+    font-family: var(--font-display); font-weight: 800;
+}
+
+/* ── ANIMATIONS ── */
+.animated-fade { animation: fadeInUp 0.55s ease both; }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger cards */
+.grid-3 > *:nth-child(1) { animation-delay: 0.05s; }
+.grid-3 > *:nth-child(2) { animation-delay: 0.12s; }
+.grid-3 > *:nth-child(3) { animation-delay: 0.19s; }
+
+/* ── SPINNER ── */
+.spinner {
+    width: 22px; height: 22px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top-color: white; border-radius: 50%;
+    animation: spin 0.7s linear infinite; display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── COLOR ACCENT STRIPES on cards ── */
+.accent-blue  { border-top: 3px solid var(--ocean) !important; }
+.accent-gold  { border-top: 3px solid var(--gold) !important; }
+.accent-coral { border-top: 3px solid var(--coral) !important; }
+.accent-violet{ border-top: 3px solid var(--violet) !important; }
+
+/* ── PROGRESS BAR POSTI ── */
+.posti-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.posti-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+    .navbar { padding: 14px 4%; }
+    .nav-links { gap: 16px; }
+    .hero h1 { font-size: 34px; }
+    .section-title { font-size: 24px; }
+    .grid-3 { grid-template-columns: 1fr; }
+}
+
+.accent-ocean { border-top: 3px solid var(--ocean) !important; }
+
+/* ── MIGLIORAMENTI v3 ── */
+
+/* Back to top */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--grad-hero);
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(255,87,51,0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 999;
+}
+#back-to-top.visible { opacity: 1; transform: translateY(0); }
+#back-to-top:hover { transform: translateY(-3px) scale(1.05); }
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--text-dim);
+}
+.breadcrumb a { color: var(--ocean); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb .sep { color: var(--text-dim); }
+.breadcrumb .current { color: var(--text-bright); font-weight: 600; }
+
+/* Card image overflow */
+.card-img {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Grid 3 gap fix */
+.grid-3 { gap: 24px; }
